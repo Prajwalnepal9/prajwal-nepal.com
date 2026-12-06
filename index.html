@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Prajwal Nepal - Computer Science undergraduate specialising in Cybersecurity. Secure full-stack web applications, security tooling, UI/UX and mobile app design.">
-<title>Prajwal Nepal</title>
+<title>Prajwal Nepal | Cybersecurity &amp; Full-Stack Developer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛡️%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -12,7 +13,8 @@
 </head>
 <body>
 
-
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress"></div>
 
 <header id="siteHeader">
   <nav class="nav neu-raised" aria-label="Main navigation">
@@ -37,15 +39,16 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
 
+<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-text">
     <p class="eyebrow reveal-up"><span class="status-dot"></span>Currently Online</p>
 
     <h1 class="reveal-up" style="--delay:0.1s">Hello, I'm <span class="grad-name">Prajwal Nepal</span></h1>
 
-    <h2 class="reveal-up" style="--delay:0.2s">Cybersecurity-Focused Computer Sciencet</h2>
+    <h2 class="reveal-up" style="--delay:0.2s">Cybersecurity-Focused Computer Science </h2>
 
     <div class="terminal neu-inset reveal-up" style="--delay:0.3s" aria-label="Typing animation of short bio lines">
       <div class="terminal-bar">
@@ -58,7 +61,7 @@
     </div>
 
     <p class="hero-desc reveal-up" style="--delay:0.4s">
-     I have hands-on experience  building secure full-stack web applications in Python and FastAPI. I've developed a source-code
+      I have hands-on experience building secure full-stack web applications in Python and FastAPI. I've developed a source-code
       vulnerability scanner, website security posture checkers and AI-assisted tools, and I bring
       additional experience in UI/UX design, data visualization and security tooling.
       I'm seeking an internship or entry-level role in cybersecurity, application security or software development.
@@ -81,95 +84,74 @@
         </div>
       </div>
     </div>
-    
+    <span class="float-chip neu-raised chip-1">🛡️ AppSec</span>
+    <span class="float-chip neu-raised chip-2">⚡ FastAPI</span>
+    <span class="float-chip neu-raised chip-3">🎨 UI/UX</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
 <section id="about">
   <p class="eyebrow reveal-on-scroll">About</p>
   <h2 class="reveal-on-scroll">About Me</h2>
 
   <div class="about-panel neu-raised reveal-on-scroll">
-    <p>
-      I'm someone who enjoys turning ideas into meaningful digital experiences through technology, creativity, and continuous learning. I'm passionate about building solutions that are not only functional but also scalable, intuitive, and capable of making a positive impact. I enjoy exploring new technologies, solving complex problems, and finding better ways to create efficient and user-friendly systems.
-    </p>
-
-    <p>
-      What drives me most is the opportunity to learn, improve, and challenge myself with every project. I believe the best solutions come from curiosity, collaboration, and a willingness to think differently. Whether I'm developing an application, designing a system, or experimenting with new tools, I always aim to create work that is thoughtful, practical, and reliable.
-    </p>
-
-    <p>
-      Outside of technology, I enjoy music, songwriting, and storytelling. These creative interests have shaped the way I communicate, think, and approach challenges, allowing me to bring both logic and creativity into everything I do.
-    </p>
-
-    <p>
-      I'm always excited to connect with people, learn from new experiences, and contribute to projects that create meaningful value. I believe technology is most powerful when it helps people, and that's the kind of work I aspire to be part of.
-    </p>
+    <p>I'm someone who enjoys turning ideas into meaningful digital experiences through technology, creativity, and continuous learning. I'm passionate about building solutions that are not only functional but also scalable, intuitive, and capable of making a positive impact. I enjoy exploring new technologies, solving complex problems, and finding better ways to create efficient and user-friendly systems.</p>
+    <p>What drives me most is the opportunity to learn, improve, and challenge myself with every project. I believe the best solutions come from curiosity, collaboration, and a willingness to think differently. Whether I'm developing an application, designing a system, or experimenting with new tools, I always aim to create work that is thoughtful, practical, and reliable.</p>
+    <p>Outside of technology, I enjoy music, songwriting, and storytelling. These creative interests have shaped the way I communicate, think, and approach challenges, allowing me to bring both logic and creativity into everything I do.</p>
+    <p>I'm always excited to connect with people, learn from new experiences, and contribute to projects that create meaningful value. I believe technology is most powerful when it helps people, and that's the kind of work I aspire to be part of.</p>
   </div>
 </section>
 
+<!-- SKILLS -->
 <section id="skills">
   <p class="eyebrow reveal-on-scroll">Toolkit</p>
   <h2 class="reveal-on-scroll">Technical Skills</h2>
 
-  <div class="skills-grid groups">
-
+  <div class="skills-grid">
     <div class="skill-group neu-raised reveal-on-scroll">
       <div class="group-head"><span class="card-icon neu-inset">💻</span><h3>Programming Languages</h3></div>
-      <ul class="chips">
-        <li class="neu-inset">Python</li><li class="neu-inset">JavaScript</li><li class="neu-inset">HTML</li><li class="neu-inset">CSS</li><li class="neu-inset">React</li>
-      </ul>
+      <ul class="chips"><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>React</li></ul>
     </div>
 
     <div class="skill-group neu-raised reveal-on-scroll">
       <div class="group-head"><span class="card-icon neu-inset">🛡️</span><h3>Cybersecurity</h3></div>
-      <ul class="chips">
-        <li class="neu-inset">Secure code review</li><li class="neu-inset">Vulnerability detection</li><li class="neu-inset">SQL injection</li><li class="neu-inset">XSS</li><li class="neu-inset">Hard-coded secrets</li><li class="neu-inset">Unsafe deserialization</li><li class="neu-inset">Kali Linux</li><li class="neu-inset">Ubuntu</li>
-      </ul>
+      <ul class="chips"><li>Secure code review</li><li>Vulnerability detection</li><li>SQL injection</li><li>XSS</li><li>Hard-coded secrets</li><li>Unsafe deserialization</li><li>Kali Linux</li><li>Ubuntu</li></ul>
     </div>
 
     <div class="skill-group neu-raised reveal-on-scroll">
       <div class="group-head"><span class="card-icon neu-inset">⚙️</span><h3>Frameworks &amp; Databases</h3></div>
-      <ul class="chips">
-        <li class="neu-inset">FastAPI</li><li class="neu-inset">SQLAlchemy</li><li class="neu-inset">React</li><li class="neu-inset">Vite</li><li class="neu-inset">Node.js</li><li class="neu-inset">Express</li><li class="neu-inset">SQLite</li><li class="neu-inset">PostgreSQL</li><li class="neu-inset">REST API development</li>
-      </ul>
+      <ul class="chips"><li>FastAPI</li><li>SQLAlchemy</li><li>React</li><li>Vite</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>PostgreSQL</li><li>REST API development</li></ul>
     </div>
 
     <div class="skill-group neu-raised reveal-on-scroll">
       <div class="group-head"><span class="card-icon neu-inset">🤖</span><h3>AI &amp; Automation</h3></div>
-      <ul class="chips">
-        <li class="neu-inset">OpenAI Whisper (speech-to-text)</li><li class="neu-inset">Asynchronous task processing</li>
-      </ul>
+      <ul class="chips"><li>OpenAI Whisper (speech-to-text)</li><li>Asynchronous task processing</li></ul>
     </div>
 
     <div class="skill-group neu-raised reveal-on-scroll">
       <div class="group-head"><span class="card-icon neu-inset">🧪</span><h3>Testing</h3></div>
-      <ul class="chips">
-        <li class="neu-inset">pytest</li><li class="neu-inset">API Testing</li><li class="neu-inset">Manual Testing</li>
-      </ul>
+      <ul class="chips"><li>pytest</li><li>API Testing</li><li>Manual Testing</li></ul>
     </div>
 
     <div class="skill-group neu-raised reveal-on-scroll">
       <div class="group-head"><span class="card-icon neu-inset">📊</span><h3>Data &amp; Analytics</h3></div>
-      <ul class="chips">
-        <li class="neu-inset">Tableau</li><li class="neu-inset">Data Visualization</li>
-      </ul>
+      <ul class="chips"><li>Tableau</li><li>Data Visualization</li></ul>
     </div>
 
     <div class="skill-group neu-raised reveal-on-scroll">
       <div class="group-head"><span class="card-icon neu-inset">🎨</span><h3>Design &amp; Prototyping</h3></div>
-      <ul class="chips">
-        <li class="neu-inset">Figma</li><li class="neu-inset">UI/UX Design</li><li class="neu-inset">Mobile Application Design</li><li class="neu-inset">Wireframing</li>
-      </ul>
+      <ul class="chips"><li>Figma</li><li>UI/UX Design</li><li>Mobile Application Design</li><li>Wireframing</li></ul>
     </div>
 
     <div class="skill-group neu-raised reveal-on-scroll">
       <div class="group-head"><span class="card-icon neu-inset">🤝</span><h3>Professional Skills</h3></div>
-      <ul class="chips">
-        <li class="neu-inset">Problem-Solving</li><li class="neu-inset">Critical Thinking</li><li class="neu-inset">Communication</li><li class="neu-inset">Team Collaboration</li><li class="neu-inset">Adaptability</li>
-      </ul>
+      <ul class="chips"><li>Problem-Solving</li><li>Critical Thinking</li><li>Communication</li><li>Team Collaboration</li><li>Adaptability</li></ul>
     </div>
-
   </div>
 </section>
 
+<!-- PROJECTS -->
 <section id="projects">
   <p class="eyebrow reveal-on-scroll">Selected Work</p>
   <h2 class="reveal-on-scroll">Featured Projects</h2>
@@ -254,33 +236,24 @@
 
     <article class="project neu-raised reveal-on-scroll" data-category="design">
       <span class="project-tag neu-inset">Mobile App Design</span>
-      <h3>HearHealth - Mobile Application Design</h3>
+      <h3>HearHealth – Mobile Application Design</h3>
       <p class="stack">Figma · UI/UX · Wireframing</p>
-      <p>
-        Designed a complete mobile application prototype using Figma following
-        user-centered design principles. Developed interactive wireframes,
-        user flows and high-fidelity interfaces for a scalable health-tech application.
-      </p>
+      <p>Designed a complete mobile application prototype using Figma following user-centered design principles. Developed interactive wireframes, user flows and high-fidelity interfaces for a scalable health-tech application.</p>
       <a class="btn neu-btn small" href="https://figma.com/design/yb8ZIkwmnG2M5f4Yl8bL9f/HearHealth" target="_blank" rel="noopener noreferrer">View Figma Prototype →</a>
     </article>
 
     <article class="project neu-raised reveal-on-scroll" data-category="design">
       <span class="project-tag neu-inset">Mobile App Design</span>
-      <h3>SEWA HUB - Mobile Application Design</h3>
+      <h3>SEWA HUB – Mobile Application Design</h3>
       <p class="stack">Figma · UI/UX · Mobile Design</p>
-      <p>
-        SewaHub is a digital service marketplace connecting verified professionals with customers
-        requiring home, healthcare, maintenance, delivery, and professional services.
-        The platform provides secure booking, scheduling, real-time tracking, digital payments,
-        verified professionals, AI-assisted service recommendations, and enterprise-grade
-        management. The long-term vision is to become Nepal's largest trusted home-service ecosystem.
-      </p>
+      <p>SewaHub is a digital service marketplace connecting verified professionals with customers requiring home, healthcare, maintenance, delivery, and professional services. The platform provides secure booking, scheduling, real-time tracking, digital payments, verified professionals, AI-assisted service recommendations, and enterprise-grade management. The long-term vision is to become Nepal's largest trusted home-service ecosystem.</p>
       <a class="btn neu-btn small" href="https://www.figma.com/design/YfzaMq01UZAOcC7o4d4Aan/Sewa-Hub?node-id=19-140&amp;t=VQjz3PLmhYLZw42u-1" target="_blank" rel="noopener noreferrer">View Figma Prototype →</a>
     </article>
 
   </div>
 </section>
 
+<!-- INTERESTS -->
 <section id="extra">
   <p class="eyebrow reveal-on-scroll">Beyond code</p>
   <h2 class="reveal-on-scroll">Interests</h2>
@@ -293,6 +266,7 @@
   </div>
 </section>
 
+<!-- CONTACT -->
 <section id="contact">
   <p class="eyebrow reveal-on-scroll">Get in Touch</p>
   <h2 class="reveal-on-scroll">Contact</h2>
@@ -301,28 +275,20 @@
     <div class="contact-info neu-raised reveal-on-scroll">
       <div class="contact-row">
         <span class="contact-icon neu-inset" aria-hidden="true">✉️</span>
-        <p><strong>Email</strong><br>
-        <a href="mailto:prazolnepal8@gmail.com">prazolnepal8@gmail.com</a></p>
+        <p><strong>Email</strong><br><a href="mailto:prazolnepal8@gmail.com">prazolnepal8@gmail.com</a></p>
       </div>
-
       <div class="contact-row">
         <span class="contact-icon neu-inset" aria-hidden="true">📞</span>
-        <p><strong>Phone</strong><br>
-        <a href="tel:+9779862152214">+977-9862152214</a> / <a href="tel:+9779805675828">+977-9805675828</a></p>
+        <p><strong>Phone</strong><br><a href="tel:+9779862152214">+977-9862152214</a><br><a href="tel:+9779805675828">+977-9805675828</a></p>
       </div>
-
       <div class="contact-row">
         <span class="contact-icon neu-inset" aria-hidden="true">💼</span>
-        <p><strong>LinkedIn</strong><br>
-        <a href="https://www.linkedin.com/in/prajwal-n-66ab571b1/" target="_blank" rel="noopener noreferrer">linkedin.com/in/prajwalnepal</a></p>
+        <p><strong>LinkedIn</strong><br><a href="https://www.linkedin.com/in/prajwal-n-66ab571b1/" target="_blank" rel="noopener noreferrer">linkedin.com/in/prajwal-n-66ab571b1</a></p>
       </div>
-
       <div class="contact-row">
         <span class="contact-icon neu-inset" aria-hidden="true">🐙</span>
-        <p><strong>GitHub</strong><br>
-        <a href="https://github.com/Prajwalnepal9" target="_blank" rel="noopener noreferrer">github.com/Prajwalnepal9</a></p>
+        <p><strong>GitHub</strong><br><a href="https://github.com/Prajwalnepal9" target="_blank" rel="noopener noreferrer">github.com/Prajwalnepal9</a></p>
       </div>
-
       <div class="contact-row">
         <span class="contact-icon neu-inset" aria-hidden="true">📍</span>
         <p><strong>Location</strong><br>Kathmandu, Nepal</p>
@@ -348,7 +314,7 @@
 </main>
 
 <footer>
-  <p>© 2027 Prajwal Nepal</p>
+  <p>© <span id="year">2027</span> Prajwal Nepal</p>
 </footer>
 
 <script src="script.js"></script>
