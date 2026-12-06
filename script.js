@@ -1,167 +1,179 @@
+/* Prajwal Nepal - Neumorphic Portfolio */
 
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.querySelector('.nav-links');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
 
-if(menuBtn){
-menuBtn.addEventListener('click', () => {
-navLinks.classList.toggle('active');
-menuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
-});
+/* ---------- Theme (light / dark neumorphism) ---------- */
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = themeToggle ? themeToggle.querySelector('.theme-icon') : null;
 
-navLinks.querySelectorAll('a').forEach(link => {
-link.addEventListener('click', () => {
-navLinks.classList.remove('active');
-menuBtn.textContent = '☰';
-});
-});
+function applyTheme(theme){
+  root.setAttribute('data-theme', theme);
+  if(themeIcon) themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+  if(themeToggle){
+    themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
 }
 
+(function initTheme(){
+  let saved = null;
+  try{ saved = localStorage.getItem('theme'); }catch(e){}
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (systemDark ? 'dark' : 'light'));
+})();
 
-const header = document.querySelector('header');
+if(themeToggle){
+  themeToggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try{ localStorage.setItem('theme', next); }catch(e){}
+  });
+}
+
+/* ---------- Mobile menu ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+function setMenu(open){
+  navLinks.classList.toggle('active', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menuBtn.firstElementChild.textContent = open ? '✕' : '☰';
+}
+
+if(menuBtn && navLinks){
+  menuBtn.addEventListener('click', () => {
+    setMenu(!navLinks.classList.contains('active'));
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') setMenu(false);
+  });
+}
+
+/* ---------- Scroll: header hide, progress bar ---------- */
+const header = document.getElementById('siteHeader');
 const scrollProgress = document.getElementById('scrollProgress');
-const heroBg = document.querySelector('.hero-bg');
 let lastScroll = 0;
+let ticking = false;
 
 function handleScroll(){
-const current = window.scrollY;
+  const current = window.scrollY;
 
-if(current > 80){
-header.classList.add('scrolled');
-}else{
-header.classList.remove('scrolled');
+  const menuOpen = navLinks && navLinks.classList.contains('active');
+  if(current > lastScroll && current > 200 && !menuOpen){
+    header.classList.add('hide');
+  }else{
+    header.classList.remove('hide');
+  }
+
+  if(scrollProgress){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    scrollProgress.style.width = (max > 0 ? (current / max) * 100 : 0) + '%';
+  }
+
+  lastScroll = current;
+  ticking = false;
 }
 
-if(current > lastScroll && current > 200){
-header.classList.add('hide');
-}else{
-header.classList.remove('hide');
-}
-
-if(scrollProgress){
-const max = document.documentElement.scrollHeight - window.innerHeight;
-const pct = max > 0 ? (current / max) * 100 : 0;
-scrollProgress.style.width = pct + '%';
-}
-
-if(heroBg){
-heroBg.style.transform = `translateY(${current * 0.2}px)`;
-}
-
-lastScroll = current;
-}
-
-window.addEventListener('scroll', () => requestAnimationFrame(handleScroll), { passive:true });
+window.addEventListener('scroll', () => {
+  if(!ticking){
+    ticking = true;
+    requestAnimationFrame(handleScroll);
+  }
+}, { passive:true });
 handleScroll();
 
-
-const glow = document.querySelector('.cursor-glow');
-const cursorDot = document.getElementById('cursorDot');
-const isTouch = window.matchMedia('(pointer: coarse)').matches;
-
-if(glow && !isTouch){
-window.addEventListener('mousemove', (e) => {
-glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
-if(cursorDot){
-cursorDot.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
-}
-}, { passive:true });
-
-const hoverTargets = 'a, button, .btn, .card, .project, .interest, .edu-card, input, textarea';
-
-document.addEventListener('mouseover', (e) => {
-if(cursorDot && e.target.closest(hoverTargets)){
-cursorDot.classList.add('hover');
-}
-});
-
-document.addEventListener('mouseout', (e) => {
-if(cursorDot && e.target.closest(hoverTargets)){
-cursorDot.classList.remove('hover');
-}
-});
-}
-
-
+/* ---------- Reveal on scroll ---------- */
 const revealEls = document.querySelectorAll('.reveal-on-scroll');
 
-const revealObserver = new IntersectionObserver((entries) => {
-entries.forEach(entry => {
-if(entry.isIntersecting){
-entry.target.classList.add('in');
-revealObserver.unobserve(entry.target);
+if('IntersectionObserver' in window){
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        entry.target.addEventListener('transitionend', function clear(e){
+          if(e.propertyName === 'opacity'){
+            entry.target.style.setProperty('--delay', '0s');
+            entry.target.removeEventListener('transitionend', clear);
+          }
+        });
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+}else{
+  revealEls.forEach(el => el.classList.add('in'));
 }
-});
-}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
-revealEls.forEach(el => revealObserver.observe(el));
-
-// Stagger cards/interests within the same grid slightly
+// Stagger items inside grids
 document.querySelectorAll('.skills-grid, .interest-grid').forEach(grid => {
-Array.from(grid.children).forEach((child, i) => {
-child.style.setProperty('--delay', `${i * 0.08}s`);
-const icon = child.querySelector('.card-icon');
-if(icon){
-icon.style.setProperty('--float-delay', `${i * 0.22}s`);
-}
-});
+  Array.from(grid.children).forEach((child, i) => {
+    child.style.setProperty('--delay', `${i * 0.08}s`);
+  });
 });
 
-// ===== Hero reveal on load =====
+// Hero reveal on load
 window.addEventListener('DOMContentLoaded', () => {
-splitHeroText();
-
-document.querySelectorAll('.reveal-up, .reveal-word').forEach(el => {
-requestAnimationFrame(() => el.classList.add('in'));
-});
+  document.querySelectorAll('.reveal-up').forEach(el => {
+    requestAnimationFrame(() => el.classList.add('in'));
+  });
 });
 
+/* ---------- Active nav link while scrolling ---------- */
+const navAnchors = Array.from(document.querySelectorAll('.nav-links a'));
+const sectionMap = navAnchors
+  .map(a => ({ a, sec: document.querySelector(a.getAttribute('href')) }))
+  .filter(x => x.sec);
 
-function splitHeroText(){
-if(prefersReducedMotion) return;
+if('IntersectionObserver' in window){
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        navAnchors.forEach(a => a.classList.remove('active'));
+        const match = sectionMap.find(x => x.sec === entry.target);
+        if(match) match.a.classList.add('active');
+      }
+    });
+  }, { rootMargin:'-45% 0px -50% 0px', threshold:0 });
 
-let i = 0;
-const targets = [document.querySelector('.hero-text h1'), document.querySelector('.hero-text h2')];
-
-targets.forEach(el => {
-if(!el) return;
-
-try{
-const nodes = Array.from(el.childNodes);
-el.innerHTML = '';
-
-nodes.forEach(node => {
-if(node.nodeType === Node.TEXT_NODE){
-const tokens = node.textContent.split(/(\s+)/).filter(t => t.length);
-
-tokens.forEach(tok => {
-if(/^\s+$/.test(tok)){
-el.appendChild(document.createTextNode(tok));
-}else{
-const span = document.createElement('span');
-span.className = 'reveal-word';
-span.style.setProperty('--i', i++);
-span.textContent = tok;
-el.appendChild(span);
-}
-});
-}else{
-node.classList.add('reveal-word');
-node.style.setProperty('--i', i++);
-el.appendChild(node);
-}
-});
-}catch(err){
-
-}
-});
+  sectionMap.forEach(x => spy.observe(x.sec));
 }
 
+/* ---------- Project filter ---------- */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project');
 
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+
+    filterBtns.forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+
+    projectCards.forEach(card => {
+      const show = f === 'all' || card.dataset.category === f;
+      card.hidden = !show;
+      if(show) card.classList.add('in');
+    });
+  });
+});
+
+/* ---------- Typing terminal ---------- */
 const typedLine = document.getElementById('typedLine');
 const lines = [
-'whoami',
-'status: building secure, scalable systems',
-'interests: cybersecurity, UI/UX, mobile design'
+  'whoami',
+  'status: building secure, scalable systems',
+  'interests: cybersecurity, UI/UX, mobile design'
 ];
 
 let lineIndex = 0;
@@ -169,219 +181,88 @@ let charIndex = 0;
 let deleting = false;
 
 function typeLoop(){
-if(!typedLine) return;
+  const current = lines[lineIndex];
 
-const current = lines[lineIndex];
+  if(!deleting){
+    charIndex++;
+    typedLine.textContent = current.slice(0, charIndex);
 
-if(!deleting){
-typedLine.textContent = current.slice(0, charIndex + 1);
-charIndex++;
+    if(charIndex === current.length){
+      deleting = true;
+      setTimeout(typeLoop, 1600);
+      return;
+    }
+  }else{
+    charIndex--;
+    typedLine.textContent = current.slice(0, charIndex);
 
-if(charIndex === current.length){
-deleting = true;
-setTimeout(typeLoop, 1600);
-return;
+    if(charIndex === 0){
+      deleting = false;
+      lineIndex = (lineIndex + 1) % lines.length;
+    }
+  }
+
+  setTimeout(typeLoop, deleting ? 30 : 55);
 }
-}else{
-typedLine.textContent = current.slice(0, charIndex - 1);
-charIndex--;
-
-if(charIndex === 0){
-deleting = false;
-lineIndex = (lineIndex + 1) % lines.length;
-}
-}
-
-setTimeout(typeLoop, deleting ? 30 : 55);
-}
-
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if(typedLine){
-if(prefersReducedMotion){
-typedLine.textContent = lines[0];
-}else{
-setTimeout(typeLoop, 600);
-}
-}
-
-// ===== Contact form feedback (front-end only demo) =====
-const form = document.getElementById('contactForm');
-
-if(form){
-form.addEventListener('submit', (e) => {
-e.preventDefault();
-const btn = form.querySelector('button');
-const btnText = btn.querySelector('span');
-const original = btnText.textContent;
-
-btn.classList.add('sent');
-btnText.textContent = 'Message Sent ✓';
-btn.disabled = true;
-spawnBurst(btn);
-
-setTimeout(() => {
-btn.classList.remove('sent');
-btnText.textContent = original;
-btn.disabled = false;
-form.reset();
-}, 2400);
-});
+  if(prefersReducedMotion){
+    typedLine.textContent = lines[1];
+  }else{
+    setTimeout(typeLoop, 600);
+  }
 }
 
-
-function spawnBurst(el){
-if(prefersReducedMotion) return;
-
-const rect = el.getBoundingClientRect();
-const cx = rect.left + rect.width / 2;
-const cy = rect.top + rect.height / 2;
-const colors = ['#38bdf8', '#818cf8', '#fbbf24', '#4ade80'];
-
-for(let n = 0; n < 14; n++){
-const p = document.createElement('div');
-p.className = 'burst-particle';
-const angle = (Math.PI * 2 * n) / 14 + Math.random() * 0.4;
-const distance = 60 + Math.random() * 50;
-p.style.setProperty('--bx', `${Math.cos(angle) * distance}px`);
-p.style.setProperty('--by', `${Math.sin(angle) * distance}px`);
-p.style.left = cx + 'px';
-p.style.top = cy + 'px';
-p.style.background = colors[n % colors.length];
-document.body.appendChild(p);
-p.addEventListener('animationend', () => p.remove());
-}
-}
-
-
+/* ---------- Ripple on buttons ---------- */
 function addRipple(el){
-el.addEventListener('click', (e) => {
-const rect = el.getBoundingClientRect();
-const size = Math.max(rect.width, rect.height);
-const ripple = document.createElement('span');
-ripple.className = 'ripple';
-ripple.style.width = ripple.style.height = size + 'px';
-ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-el.appendChild(ripple);
-ripple.addEventListener('animationend', () => ripple.remove());
-});
+  el.addEventListener('click', (e) => {
+    if(prefersReducedMotion) return;
+    const rect = el.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    el.appendChild(ripple);
+    ripple.addEventListener('animationend', () => ripple.remove());
+  });
 }
 
 document.querySelectorAll('.btn, form button').forEach(addRipple);
 
+/* ---------- Contact form ----------
+   This is a static site with no backend, so the form opens the visitor's
+   email app with the message pre-filled and addressed to you. */
+const form = document.getElementById('contactForm');
+const formNote = document.getElementById('formNote');
 
-if(!isTouch && !prefersReducedMotion){
-document.querySelectorAll('.card, .project, .interest, .edu-card').forEach(el => {
-el.addEventListener('mousemove', (e) => {
-const rect = el.getBoundingClientRect();
-const x = e.clientX - rect.left;
-const y = e.clientY - rect.top;
-const cx = rect.width / 2;
-const cy = rect.height / 2;
-const rotateX = ((y - cy) / cy) * -6;
-const rotateY = ((x - cx) / cx) * 6;
+if(form){
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
 
-el.style.transition = 'none';
-el.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-7px)`;
-});
+    const name = form.querySelector('#cName').value.trim();
+    const email = form.querySelector('#cEmail').value.trim();
+    const message = form.querySelector('#cMessage').value.trim();
 
-el.addEventListener('mouseleave', () => {
-el.style.transition = '';
-el.style.transform = '';
-});
-});
+    const subject = encodeURIComponent(`Portfolio message from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n- ${name} (${email})`);
+    window.location.href = `mailto:prazolnepal8@gmail.com?subject=${subject}&body=${body}`;
+
+    const btn = form.querySelector('button[type="submit"]');
+    const btnText = btn.querySelector('span');
+    const original = btnText.textContent;
+
+    btn.classList.add('sent');
+    btnText.textContent = 'Opening your email app ✓';
+    btn.disabled = true;
+    if(formNote) formNote.textContent = 'If nothing opened, email me directly at prazolnepal8@gmail.com';
+
+    setTimeout(() => {
+      btn.classList.remove('sent');
+      btnText.textContent = original;
+      btn.disabled = false;
+      form.reset();
+    }, 3000);
+  });
 }
-
-
-if(!isTouch && !prefersReducedMotion){
-document.querySelectorAll('.btn').forEach(el => {
-el.addEventListener('mousemove', (e) => {
-const rect = el.getBoundingClientRect();
-const x = e.clientX - rect.left - rect.width / 2;
-const y = e.clientY - rect.top - rect.height / 2;
-
-el.style.transition = 'none';
-el.style.transform = `translate(${x * 0.2}px, ${y * 0.3}px)`;
-});
-
-el.addEventListener('mouseleave', () => {
-el.style.transition = '';
-el.style.transform = 'translate(0,0)';
-});
-});
-}
-
-(function initParticleNetwork(){
-const canvas = document.getElementById('particles');
-if(!canvas) return;
-
-const ctx = canvas.getContext('2d');
-let w, h, particles;
-
-const small = window.innerWidth < 768;
-const count = prefersReducedMotion ? 0 : (small ? 26 : 55);
-
-function resize(){
-w = canvas.width = window.innerWidth;
-h = canvas.height = window.innerHeight;
-}
-
-function build(){
-particles = Array.from({ length: count }, () => ({
-x: Math.random() * w,
-y: Math.random() * h,
-vx: (Math.random() - 0.5) * 0.3,
-vy: (Math.random() - 0.5) * 0.3,
-r: Math.random() * 1.4 + 0.6
-}));
-}
-
-resize();
-build();
-window.addEventListener('resize', () => {
-resize();
-build();
-});
-
-function step(){
-if(!document.hidden){
-ctx.clearRect(0, 0, w, h);
-
-particles.forEach(p => {
-p.x += p.vx;
-p.y += p.vy;
-if(p.x < 0 || p.x > w) p.vx *= -1;
-if(p.y < 0 || p.y > h) p.vy *= -1;
-
-ctx.beginPath();
-ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-ctx.fillStyle = 'rgba(148,163,184,0.55)';
-ctx.fill();
-});
-
-for(let i = 0; i < particles.length; i++){
-for(let j = i + 1; j < particles.length; j++){
-const dx = particles[i].x - particles[j].x;
-const dy = particles[i].y - particles[j].y;
-const dist = Math.sqrt(dx * dx + dy * dy);
-
-if(dist < 120){
-ctx.strokeStyle = `rgba(56,189,248,${0.14 * (1 - dist / 120)})`;
-ctx.lineWidth = 1;
-ctx.beginPath();
-ctx.moveTo(particles[i].x, particles[i].y);
-ctx.lineTo(particles[j].x, particles[j].y);
-ctx.stroke();
-}
-}
-}
-}
-
-requestAnimationFrame(step);
-}
-
-if(count > 0){
-requestAnimationFrame(step);
-}
-})();
