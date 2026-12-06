@@ -1,5 +1,4 @@
 
-
 :root{
   --bg:#e4e9f1; --text:#2b3445; --text-dim:#4b566b;
   --accent:#4f46e5; --accent-2:#0891b2; --accent-warm:#d97706; --success:#15803d;
@@ -294,7 +293,7 @@ section > .eyebrow{ display:flex; justify-content:center; }
 
 /* ---------- Contact ---------- */
 .contact-container{
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));
   gap:40px; margin-top:36px; align-items:stretch;
 }
 
@@ -338,6 +337,7 @@ footer p{ display:inline-block; padding:12px 28px; border-radius:30px; box-shado
   .reveal-up,.reveal-on-scroll{ opacity:1; transform:none; }
 }
 
+/* ---------- Responsive ---------- */
 @media(max-width:960px){
   .hero{ grid-template-columns:1fr; padding-top:120px; min-height:auto; gap:30px; }
   .hero-visual{ order:-1; min-height:300px; }
