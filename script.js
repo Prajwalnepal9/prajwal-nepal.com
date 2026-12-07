@@ -1,5 +1,3 @@
-
-
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 
@@ -203,39 +201,58 @@ if (typedLine) {
   else setTimeout(typeLoop, 600);
 }
 
-/* ---------- Contact form ----------
-   Static site with no backend: the form opens the visitor's email app
-   with the message pre-filled and addressed to you. */
+/* ---------- Contact form (Web3Forms) ----------
+   Static site, no backend. Web3Forms receives the form data and forwards it
+   to your inbox. The access key is public by design (it can only deliver mail
+   to your own address), so it is safe in front-end code.
+   Get your key at https://web3forms.com (enter prazolnepal8@gmail.com). */
+const WEB3FORMS_KEY = 'PASTE_YOUR_ACCESS_KEY_HERE';
 const form = document.getElementById('contactForm');
 const formNote = document.getElementById('formNote');
 
 if (form) {
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
 
     const name = form.querySelector('#cName').value.trim();
     const email = form.querySelector('#cEmail').value.trim();
     const message = form.querySelector('#cMessage').value.trim();
 
-    const subject = encodeURIComponent(`Portfolio message from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n- ${name} (${email})`);
-    window.location.href = `mailto:prazolnepal8@gmail.com?subject=${subject}&body=${body}`;
-
     const btn = form.querySelector('button[type="submit"]');
     const btnText = btn.querySelector('span');
     const original = btnText.textContent;
 
-    btn.classList.add('sent');
-    btnText.textContent = 'Opening your email app ✓';
     btn.disabled = true;
-    if (formNote) formNote.textContent = 'If nothing opened, email me directly at prazolnepal8@gmail.com';
+    btnText.textContent = 'Sending…';
+    if (formNote) formNote.textContent = '';
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Portfolio message from ${name}`,
+          from_name: 'Portfolio Website',
+          name, email, message
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || 'Request failed');
+
+      btn.classList.add('sent');
+      btnText.textContent = 'Message sent ✓';
+      if (formNote) formNote.textContent = "Thanks! I'll get back to you soon.";
+      form.reset();
+    } catch (err) {
+      btnText.textContent = 'Could not send';
+      if (formNote) formNote.textContent = 'Something went wrong. Please email me directly at prazolnepal8@gmail.com';
+    }
 
     setTimeout(() => {
       btn.classList.remove('sent');
       btnText.textContent = original;
       btn.disabled = false;
-      form.reset();
-      if (formNote) formNote.textContent = '';
-    }, 3000);
+    }, 3500);
   });
 }
